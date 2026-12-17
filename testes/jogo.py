@@ -17,7 +17,7 @@ LE="()=>{const S=__j.S,G=__j.G,p=S&&S.p;return{m:G.m,f:G.fase,p:p&&{v:p.p,a:p.al
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome')
     for w,h in((390,760),(360,600)):
-        x=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True);g=x.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.route('**/rest/v1/**',rota);g.goto('http://localhost:8124/');g.wait_for_timeout(500);g.screenshot(path=f'/tmp/m{w}.png')
+        x=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,service_workers='block');g=x.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.route('**/rest/v1/**',rota);g.goto('http://localhost:8124/');g.wait_for_timeout(500);g.screenshot(path=f'/tmp/m{w}.png')
         d=x.new_cdp_session(g);T=lambda t:d.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[{'x':w/2,'y':h/2}] if t=='touchStart' else []})
         foto=lambda n:(g.wait_for_timeout(180),g.screenshot(path=f'/tmp/s{w}_{n}.png'))
         MED="()=>{const S=__j.S,p=S&&S.p;return p?{v:p.p,a:p.alvo,z:p.z,ok:!p.fora&&!p.morta&&p.x<=0,n:S.treino}:null}"
@@ -61,12 +61,12 @@ with sync_playwright() as p:
                     if q['v']>=c:T('touchStart');T('touchEnd')
                 elif not baixo and q['v']<c:T('touchStart');baixo=True
                 elif baixo and q['v']>=c:T('touchEnd');baixo=False
-        cai[0]=True;g.tap('#b1');g.tap('#b2');g.wait_for_timeout(400);assert 'não respondeu' in g.inner_text('#rs');g.tap('#b3');g.wait_for_timeout(400)
+        cai[0]=True;g.tap('#b1');g.tap('#b2');g.wait_for_timeout(400);assert 'Sem conexão' in g.inner_text('#rs') and g.evaluate('__j.prog.pend.length')==1;g.tap('#b3');g.wait_for_timeout(400)
         print(w,h,g.inner_text('#tela').replace('\n',' | '),er);assert 'Chico tá em' in g.inner_text('#rs') and not er
         foto('fim');g.tap('#b1');assert g.evaluate('[__j.G.m,__j.prog.ponto,__j.prog.chegou]')==['menu',None,5]
         g.tap('#m2');assert g.locator('.fase:not([disabled])').count()==6;foto('fases');g.locator('.fase').nth(3).tap();g.wait_for_timeout(300);assert g.evaluate('__j.G.avulso');g.tap('#b1');g.wait_for_timeout(300)
         n=len(envios);g.evaluate('__j.S.fim=.05');g.wait_for_timeout(400);assert g.evaluate('__j.G.m')=='concluida' and len(envios)==n;foto('conc');g.tap('#b2');g.tap('#b1')
-        g.tap('#m4');foto('cq');g.tap('#b1');g.tap('#eng');foto('op');g.tap('#o1');g.tap('#b1')
+        g.tap('#m4');foto('cq');g.tap('#b1');g.tap('#m6');foto('op');g.tap('#o1');g.tap('#b1')
         # progresso volta depois de fechar
         g.evaluate('__j.G.avulso=false;__j.G.pts=1234;__j.intro(2)');g.reload();g.wait_for_timeout(700);foto('menu');assert 'Continuar' in g.inner_text('#tela');g.tap('#b1');g.wait_for_timeout(500);assert g.evaluate('[__j.G.m,__j.G.fase,__j.G.pts]')==['intro',2,1234]
         g.tap('#b1');g.wait_for_timeout(500);g.tap('#pau');foto('pausa');g.tap('#b4');assert 'Três corações' in g.inner_text('#tela');g.tap('#b1');assert 'Pausa' in g.inner_text('#tela');r0=g.evaluate('__j.S.t');g.wait_for_timeout(300);assert r0==g.evaluate('__j.S.t');g.tap('#b3');assert g.evaluate('__j.G.m')=='jogo' and g.evaluate('__j.S.t')>r0-.2
