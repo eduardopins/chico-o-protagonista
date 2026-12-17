@@ -29,10 +29,10 @@ with sync_playwright() as p:
                 if not q['ok'] or ate and q['v']>=q['a']-q['z']*.3:break
             T('touchEnd')
         # rank cheio, nome com html não vira html
-        g.tap('#m3');g.wait_for_timeout(300);assert g.locator('#rank li').count()>=4 and '<b>Hacker' in g.inner_text('#rank');foto('rank');g.tap('#b1')
+        g.tap('#m3');g.wait_for_timeout(300);assert g.locator('#rank li').count()>=4 and 'npc_<b>hacker' in g.inner_text('#rank');foto('rank');g.tap('#b1')
         g.tap('#m2');assert g.locator('.fase:not([disabled])').count()==0;foto('fases0');g.tap('#b1');g.tap('#m1');foto('ajuda');g.tap('#b1')
         # primeira vez: nome, depois treino
-        g.tap('#b2');g.tap('#ok');assert 'Bota um nome' in g.inner_text('#rs');foto('nome');g.fill('#nome',' Chico ');g.tap('#ok');g.wait_for_timeout(600)
+        g.tap('#b2');g.tap('#ok');assert 'Bota um nome' in g.inner_text('#rs');foto('nome');assert g.evaluate("['Pins','npc_lenon','NPC Léo','Goulart','gustavo','Gustavo Goul','Chico','npc_goulart','npc_','Chicória','Zé do Pé'].map(__j.apelido)")==['npc_pins','npc_lenon','npc_léo','Goulart','gustavo','Gustavo Goul','Chico','npc_goulart','npc_47','npc_chicória','npc_zé_do_pé'];g.fill('#nome','Pins');assert 'npc_pins' in g.inner_text('#vira');foto('nome2');g.fill('#nome',' Chico ');assert 'Protagonista detectado' in g.inner_text('#vira');g.tap('#ok');g.wait_for_timeout(600)
         assert g.evaluate('__j.S.treino')==0;foto('t0')
         T('touchStart');g.wait_for_timeout(2600);assert 'AGORA' in g.inner_text('#dica'),'trava no verde';foto('t0b');T('touchEnd');g.wait_for_timeout(900);assert g.evaluate('__j.S.treino')==1
         peca(False);g.wait_for_timeout(1300);assert g.evaluate('__j.S.treino')==1 and 'Tenta de novo' in g.inner_text('#dica');foto('t1')

@@ -10,3 +10,5 @@ Joguinho em estilo mangá: lixar as matrizes sem matar a peça. Um arquivo só, 
 - **Treino e dicas:** treino de 4 passos na primeira vez; cada fase tem uma dica na estreia, com o relógio parado. Progresso, estrelas e conquistas ficam só no aparelho (`localStorage`, chave `chico`).
 - **Rank:** só a história completa pontua. Fase avulsa, pelo menu Fases, não vale.
 - **App:** `manifest.webmanifest` e `sw.js` deixam instalar e jogar sem internet. Arquivo novo em `arte/` precisa entrar na lista do `sw.js`. Teste: `python3 testes/app.py`.
+- **npc_:** todo nome aparece com `npc_` na frente, menos o dele (`EU` no `index.html`). No banco fica o nome digitado.
+- **Música:** tabela `MUS`, uma por fase, sintetizada na hora. Teste: `python3 testes/som.py`.
